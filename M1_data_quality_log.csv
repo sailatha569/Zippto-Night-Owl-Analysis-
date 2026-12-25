@@ -1,0 +1,13 @@
+issue_or_stage,rows,treatment
+Raw order rows,340249,Starting rows
+Duplicate order_id rows removed,3702,Deduplicate by order_id after timezone/city normalization; same core business fields
+Exact duplicate rows (subset of above),1133,"Exact copies; included in duplicate order_id removal, do not subtract twice"
+Test rows removed (after dedup),900,Exclude is_test=True from business KPIs
+Rows outside 16-week window removed,36,Window: 2026-08-03 00:00 IST through 2026-11-23 00:00 IST
+Clean rows in 16-week window,335611,"Includes delivered, refunded and cancelled records"
+Delivered rows retained,316981,Operational order KPIs
+Refund rows retained separately,9969,Negative GMV rows linked by -R suffix to original delivered order
+Cancelled rows excluded from delivered KPIs,8661,Retained in quality/status report
+City spellings normalized,102359,13 raw variants standardized to 4 cities
+UTC timestamps converted to IST,102224,Z-suffixed legacy_pos timestamps converted to Asia/Kolkata
+Naive timestamps interpreted as IST,238025,App timestamps have no timezone suffix; treated as local IST

@@ -1,0 +1,13 @@
+question,business_question,answer,query_or_method
+1,Delivered orders after cleaning (all 16 weeks),316981,"COUNT(*) on deduplicated, non-test, 16-week rows where status=DELIVERED."
+2,Night GMV by city since launch (ranked),"Bengaluru: ₹4,806,626.25; Mumbai: ₹4,243,680.65; Gurugram: ₹2,469,618.56; Hyderabad: ₹2,420,228.80","SUM(gmv) for delivered orders from 2026-09-28, 00:00 IST through 16-week end, 00:00–03:59 IST, grouped by canonical city."
+3,Share of delivered orders that are night since launch,16.89%,COUNT(night delivered)/COUNT(all delivered) since launch.
+4,Average GMV night vs day since launch,Night ₹475.08; Day ₹575.30,"AVG(gmv) for delivered orders since launch, split by 00:00–03:59 IST vs other hours."
+5,On-time % night vs day since launch,Night 80.31%; Day 66.58%,AVG(delivered_minutes <= promised_minutes) for delivered orders since launch.
+6,Contribution margin per order night vs day since launch,Night ₹-21.52; Day ₹97.17,AVG(net revenue - rider - packaging - allocated night store cost) for delivered orders since launch.
+7,City with highest night contribution margin per night order,Bengaluru: ₹-1.77 per order,AVG(contribution margin) for night delivered orders by canonical city.
+8,Night repeat rate among customers with at least one night order,85.72% (7687/8968),Customers with >=2 night delivered orders divided by customers with >=1 night delivered order.
+9,Refunded GMV as % of original GMV night vs day since launch,Night 2.72%; Day 1.79%,Absolute refunded GMV from -R refund rows linked to original order divided by delivered GMV; cohort and night/day classification use original order timestamp.
+10,Duplicate order rows removed,3702,Duplicate order_id rows removed after validating same normalized timestamp and core business fields; exact duplicates are a subset.
+11,Raw rows timestamped UTC,102224,Count raw created_at strings ending in Z.
+12,Night orders per assigned user: free delivery vs control,Free delivery 0.7467; Control 0.6501; lift 14.85%,Night delivered order count after launch divided by all assigned users in each group; treatment lift vs control.
